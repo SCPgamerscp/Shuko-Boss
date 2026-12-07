@@ -30,6 +30,10 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> SHUKO_GLOBAL_RELEASE = register("entity.shuko.global_release");
     public static final RegistryObject<SoundEvent> SHUKO_TELEPORT = register("entity.shuko.teleport");
     public static final RegistryObject<SoundEvent> SHUKO_BACKSTEP = register("entity.shuko.backstep");
+    public static final RegistryObject<SoundEvent> SHUKO_MOONLIGHT_SLASH = register("entity.shuko.moonlight_slash");
+    public static final RegistryObject<SoundEvent> SHUKO_SAKE_DETONATE = register("entity.shuko.sake_detonate");
+    public static final RegistryObject<SoundEvent> SHUKO_TORII_LASER = register("entity.shuko.torii_laser");
+    public static final RegistryObject<SoundEvent> SHUKO_STUN_HIT = register("entity.shuko.stun_hit");
 
     private ModSounds() {
     }

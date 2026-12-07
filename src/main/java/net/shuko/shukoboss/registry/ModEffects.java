@@ -8,6 +8,7 @@ import net.shuko.shukoboss.ShukoBoss;
 import net.shuko.shukoboss.effect.InariBlessingEffect;
 import net.shuko.shukoboss.effect.SevereBurnEffect;
 import net.shuko.shukoboss.effect.ShukoCurseEffect;
+import net.shuko.shukoboss.effect.StunEffect;
 
 public final class ModEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =
@@ -19,6 +20,8 @@ public final class ModEffects {
     public static final RegistryObject<MobEffect> SEVERE_BURN = EFFECTS.register("severe_burn", SevereBurnEffect::new);
     /** 稲荷の加護 : granted by Special Inari Sushi; every hit stacks Shuko's debuffs on the victim. */
     public static final RegistryObject<MobEffect> INARI_BLESSING = EFFECTS.register("inari_blessing", InariBlessingEffect::new);
+    /** スタン : zeroes player movement speed & outgoing attack/projectile damage; milk-curable with 5s immunity cooldown. */
+    public static final RegistryObject<MobEffect> STUN = EFFECTS.register("stun", StunEffect::new);
 
     private ModEffects() {
     }

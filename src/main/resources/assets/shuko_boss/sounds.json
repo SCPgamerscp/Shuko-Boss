@@ -106,5 +106,33 @@
     "sounds": [
       "shuko_boss:shuko/backstep"
     ]
+  },
+  "entity.shuko.moonlight_slash": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.moonlight_slash",
+    "sounds": [
+      "shuko_boss:shuko/moonlight_slash"
+    ]
+  },
+  "entity.shuko.sake_detonate": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.sake_detonate",
+    "sounds": [
+      "shuko_boss:shuko/sake_detonate"
+    ]
+  },
+  "entity.shuko.torii_laser": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.torii_laser",
+    "sounds": [
+      "shuko_boss:shuko/torii_laser"
+    ]
+  },
+  "entity.shuko.stun_hit": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.stun_hit",
+    "sounds": [
+      "shuko_boss:shuko/stun_hit"
+    ]
   }
 }

@@ -472,6 +472,48 @@ def sfx_ambient():
     return normalize(fade(out))
 
 
+def sfx_moonlight_slash():
+    sec = 0.65
+    t = t_axis(sec)
+    slash = sweep_noise(sec, 3200, 750, q=3.2) * np.exp(-t / 0.22)
+    blade = bell(1480, sec, partials=((1, 1.0), (1.5, 0.6), (2.4, 0.35)), tau=0.25) * 0.45
+    wave_hum = chirp(sec, 520, 190) * np.exp(-t / 0.32) * 0.3
+    return normalize(fade(slash + blade + wave_hum))
+
+
+def sfx_sake_detonate():
+    sec = 1.3
+    t = t_axis(sec)
+    plunge = bell(1120, 0.4, tau=0.08)
+    out = np.zeros_like(t)
+    mix_into(out, plunge, 0, 0.5)
+    boom = taiko(sec, 135, 38) * 1.1
+    pillar = sweep_noise(sec, 250, 2600, q=2.0) * np.exp(-t / 0.55) * 0.85
+    chime = sum(bell(f, sec, tau=0.6) for f in (587.3, 880.0, 1174.7)) * 0.18
+    return normalize(np.tanh(1.35 * fade(out + boom + pillar + chime, 0.002, 0.18)))
+
+
+def sfx_torii_laser():
+    sec = 1.5
+    t = t_axis(sec)
+    beam = (np.sin(2 * np.pi * 220 * t + 6 * np.sin(2 * np.pi * 28 * t))
+            + 0.6 * signal.sawtooth(2 * np.pi * 440 * t)) * adsr(len(t), 0.02, 0.12, 0.65, 0.25) * 0.45
+    sear = bandpass(noise(sec), 1200, 5200) * adsr(len(t), 0.01, 0.1, 0.55, 0.25) * 0.55
+    bell_hit = bell(1760, sec, tau=0.35) * 0.3
+    return normalize(fade(beam + sear + bell_hit, 0.004, 0.15))
+
+
+def sfx_stun_hit():
+    sec = 0.75
+    t = t_axis(sec)
+    shock = taiko(sec, 180, 55) * 0.7
+    ring = (bell(2093, sec, tau=0.45) + 0.7 * bell(2637, sec, tau=0.4) + 0.5 * bell(3136, sec, tau=0.35)) * 0.35
+    zap = highpass(noise(0.18), 2600) * exp_env(int(0.18 * SR), 0.035)
+    out = shock + ring
+    mix_into(out, zap, 0, 0.65)
+    return normalize(fade(out))
+
+
 def main():
     print("Generating Shuko Boss sounds ->", os.path.relpath(OUT, ROOT))
     effects = {
@@ -489,10 +531,15 @@ def main():
         "shuko/hurt": sfx_hurt,
         "shuko/death": sfx_death,
         "shuko/ambient": sfx_ambient,
+        "shuko/moonlight_slash": sfx_moonlight_slash,
+        "shuko/sake_detonate": sfx_sake_detonate,
+        "shuko/torii_laser": sfx_torii_laser,
+        "shuko/stun_hit": sfx_stun_hit,
     }
     for name, fn in effects.items():
         write_ogg(name, fn())
-    write_ogg("music/shuko_battle", make_bgm(), quality=3)
+    if not os.path.isfile(os.path.join(OUT, "music", "shuko_battle.ogg")):
+        write_ogg("music/shuko_battle", make_bgm(), quality=3)
 
 
 if __name__ == "__main__":

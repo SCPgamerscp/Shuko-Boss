@@ -10,9 +10,9 @@ import net.shuko.shukoboss.registry.ModEffects;
 /**
  * 稲荷の加護 (Inari's Blessing) - granted for 10 minutes by eating Special Inari Sushi.
  * <p>
- * Every attack (melee, arrows, any projectile - anything whose damage source's causing entity is the
- * blessed player) applies Poison V, Severe Burn, Shuko's Curse and burning to the victim. Each further
- * hit increases both the level and the remaining duration of every debuff (see {@link #stackOn}).
+ * Every attack (melee, arrows, any projectile) applies Poison V, Severe Burn, Shuko's Curse, burning,
+ * and Stun (2s, respecting the 5s stun-immunity cooldown so mobs &amp; players other than Shuko can be stunned)
+ * to the victim. Each further hit increases both the level and the remaining duration of the stacking debuffs.
  */
 public class InariBlessingEffect extends MobEffect {
     public static final int COLOR = 0xFFC83C;
@@ -25,6 +25,8 @@ public class InariBlessingEffect extends MobEffect {
     private static final int CURSE_BASE_TICKS = 1200, CURSE_BASE_AMP = 0, CURSE_ADD_TICKS = 200, CURSE_MAX_AMP = 4, CURSE_MAX_TICKS = 6000;
     // Burning: starts at 5s, +3s per hit, up to 60s
     private static final int FIRE_BASE_TICKS = 100, FIRE_ADD_TICKS = 60, FIRE_MAX_TICKS = 1200;
+    // Stun: 2s binding stun on mobs/targets (respects 5s immunity cooldown, never stuns Shuko)
+    private static final int STUN_TICKS = 40;
 
     public InariBlessingEffect() {
         super(MobEffectCategory.BENEFICIAL, COLOR);
@@ -36,12 +38,13 @@ public class InariBlessingEffect extends MobEffect {
     }
 
     /**
-     * Applies (or escalates) Shuko's debuffs on the victim of a blessed attacker.
+     * Applies (or escalates) Shuko's debuffs (including Stun) on the victim of a blessed attacker.
      */
     public static void stackOn(LivingEntity victim, LivingEntity attacker) {
         stack(victim, attacker, MobEffects.POISON, POISON_BASE_TICKS, POISON_BASE_AMP, POISON_ADD_TICKS, POISON_MAX_AMP, POISON_MAX_TICKS);
         stack(victim, attacker, ModEffects.SEVERE_BURN.get(), BURN_BASE_TICKS, BURN_BASE_AMP, BURN_ADD_TICKS, BURN_MAX_AMP, BURN_MAX_TICKS);
         stack(victim, attacker, ModEffects.SHUKO_CURSE.get(), CURSE_BASE_TICKS, CURSE_BASE_AMP, CURSE_ADD_TICKS, CURSE_MAX_AMP, CURSE_MAX_TICKS);
+        StunEffect.applyToTarget(victim, STUN_TICKS, attacker);
 
         int fire = victim.getRemainingFireTicks();
         int newFire = fire <= 0 ? FIRE_BASE_TICKS : Math.min(fire + FIRE_ADD_TICKS, FIRE_MAX_TICKS);

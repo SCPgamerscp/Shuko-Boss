@@ -6,14 +6,18 @@ Procedural pixel-art texture generator for Shuko Boss items, projectiles, and mo
 animations `animations/entity/shuko.animation.json` are converted directly from the Yes Steve Model
 `wine_fox` pack via `tools/ysm2geckolib/convert.py`.)
 
-Produces:
+    Produces:
   textures/entity/foxfire.png           16x16 (foxfire projectile billboard)
+  textures/entity/moonlight_slash.png   32x32 (crescent slash wave)
+  textures/entity/sake_puddle.png       32x32 (purple-amber sake puddle)
   textures/item/fox_sacred_sake.png     16x16 (summon item)
   textures/item/special_inari_sushi.png 16x16 (boss drop / food)
   textures/mob_effect/shuko_curse.png   18x18 (purple miasma)
   textures/mob_effect/severe_burn.png   18x18 (blue/orange flame)
   textures/mob_effect/inari_blessing.png 18x18 (golden fox blessing)
+  textures/mob_effect/stun.png          18x18 (yellow/purple binding stun)
 """
+import math
 import os
 import random
 
@@ -69,6 +73,64 @@ def foxfire_texture():
         (7.0, (60, 90, 255, 150)),
         (8.0, (120, 60, 255, 70)),
     ])
+
+
+def moonlight_slash_texture():
+    """32x32 crescent slash wave: outer leading edge at top (y -> 0), golden-moonlight core with violet sake aura."""
+    size = 32
+    img = Image.new("RGBA", (size, size), T)
+    cx, cy_outer = 16.0, 19.0
+    cy_inner = 23.2
+    r_outer = 15.0
+    r_inner = 13.4
+    for x in range(size):
+        for y in range(size):
+            fx, fy = x + 0.5, y + 0.5
+            d_out = math.hypot(fx - cx, fy - cy_outer)
+            d_in = math.hypot(fx - cx, fy - cy_inner)
+            if d_out <= r_outer and d_in >= r_inner and fy <= 23.0:
+                thickness = max(0.2, r_outer - d_out)
+                inner_gap = d_in - r_inner
+                edge = min(thickness, inner_gap)
+                if edge > 1.7:
+                    col = (255, 250, 220, 255)
+                elif edge > 1.0:
+                    col = (255, 215, 95, 245)
+                elif edge > 0.45:
+                    col = (195, 90, 255, 215)
+                else:
+                    col = (125, 40, 210, 145)
+                px(img, x, y, col)
+    return img
+
+
+def sake_puddle_texture():
+    """32x32 circular purple-to-amber spiritual sake puddle with clear perimeter ring."""
+    size = 32
+    img = Image.new("RGBA", (size, size), T)
+    cx = cy = 16.0
+    max_r = 15.3
+    for x in range(size):
+        for y in range(size):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            r = math.hypot(dx, dy)
+            if r > max_r:
+                continue
+            ang = math.atan2(dy, dx)
+            swirl = 0.5 + 0.5 * math.sin(ang * 3.0 + r * 0.65)
+            norm = r / max_r
+            if norm > 0.90:
+                col = (255, 190, 55, 220) if swirl > 0.4 else (175, 70, 245, 220)
+            elif norm > 0.78:
+                col = (130, 35, 195, 175)
+            else:
+                cr = int(120 + 125 * swirl * (1.0 - 0.3 * norm))
+                cg = int(35 + 135 * swirl * (1.0 - 0.4 * norm))
+                cb = int(195 - 140 * swirl)
+                alpha = int(145 + 45 * (1.0 - norm))
+                col = (cr, cg, cb, alpha)
+            px(img, x, y, col)
+    return img
 
 
 def sake_item():
@@ -156,6 +218,51 @@ def blessing_icon():
     return img
 
 
+def stun_icon():
+    """18x18 Stun icon: purple spiritual binding rings + golden-yellow lightning star."""
+    img = Image.new("RGBA", (18, 18), T)
+    purp_dark = (85, 18, 138, 255)
+    purp_mid = (165, 58, 235, 255)
+    purp_hi = (220, 150, 255, 255)
+    yel_dark = (220, 155, 15, 255)
+    yel_mid = (255, 220, 55, 255)
+    yel_hi = (255, 252, 200, 255)
+
+    # Outer purple binding halo / chains
+    for x in range(18):
+        for y in range(18):
+            dx, dy = (x + 0.5 - 9.0) / 7.5, (y + 0.5 - 9.5) / 4.8
+            r1 = math.hypot(dx, dy)
+            dx2, dy2 = (x + 0.5 - 9.0) / 4.8, (y + 0.5 - 9.5) / 7.5
+            r2 = math.hypot(dx2, dy2)
+            if 0.78 <= r1 <= 1.06 or 0.78 <= r2 <= 1.06:
+                c = purp_hi if (x + y) % 3 == 0 else purp_mid
+                px(img, x, y, c)
+            elif 0.68 <= r1 < 0.78 or 0.68 <= r2 < 0.78:
+                px(img, x, y, purp_dark)
+
+    # Central yellow lightning bolt & stun stars
+    bolt = [
+        (10, 2), (11, 2), (9, 3), (10, 3), (8, 4), (9, 4), (7, 5), (8, 5),
+        (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (11, 6),
+        (9, 7), (10, 7), (8, 8), (9, 8), (7, 9), (8, 9),
+        (7, 10), (8, 10), (9, 10), (10, 10), (11, 10),
+        (9, 11), (10, 11), (8, 12), (9, 12), (7, 13), (8, 13), (6, 14), (7, 14), (6, 15),
+    ]
+    for (bx, by) in bolt:
+        for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            if img.getpixel((bx + ox, by + oy)) == T:
+                px(img, bx + ox, by + oy, purp_dark)
+    for (bx, by) in bolt:
+        c = yel_hi if bx == 8 or by in (6, 10) else yel_mid if by < 12 else yel_dark
+        px(img, bx, by, c)
+
+    # Sparkles at corners
+    for sx, sy in ((3, 3), (14, 3), (3, 14), (14, 14)):
+        px(img, sx, sy, yel_hi)
+    return img
+
+
 def save(img, rel):
     path = os.path.join(ASSETS, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -164,12 +271,16 @@ def save(img, rel):
 
 
 def main():
+    save(Image.new("RGBA", (4, 4), (255, 255, 255, 255)), "entity/white.png")
     save(foxfire_texture(), "entity/foxfire.png")
+    save(moonlight_slash_texture(), "entity/moonlight_slash.png")
+    save(sake_puddle_texture(), "entity/sake_puddle.png")
     save(sake_item(), "item/fox_sacred_sake.png")
     save(inari_item(), "item/special_inari_sushi.png")
     save(curse_icon(), "mob_effect/shuko_curse.png")
     save(burn_icon(), "mob_effect/severe_burn.png")
     save(blessing_icon(), "mob_effect/inari_blessing.png")
+    save(stun_icon(), "mob_effect/stun.png")
 
 
 if __name__ == "__main__":

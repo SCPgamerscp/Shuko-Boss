@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
 public class ShukoRenderer extends GeoEntityRenderer<ShukoEntity> {
 
     public ShukoRenderer(EntityRendererProvider.Context context) {
-        super(context, new ShukoModel());
+        super(context, new ShukoModel<>());
         this.shadowRadius = 0.5F;
 
         this.addRenderLayer(new BlockAndItemGeoLayer<>(this) {

@@ -3,8 +3,9 @@ package net.shuko.shukoboss.client.model;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Items;
-import net.shuko.shukoboss.entity.ShukoEntity;
+import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
@@ -14,26 +15,26 @@ import software.bernie.geckolib.model.data.EntityModelData;
 
 /**
  * GeckoLib 4 model loading the converted Yes Steve Model (YSM) {@code wine_fox} ("Wine Fox / 酒狐") geometry
- * and animations, and supplying YSM &amp; Bedrock Molang variables at render time.
+ * and animations, and supplying YSM &amp; Bedrock Molang variables at render time for both Shuko and her Shadow Clones.
  */
-public class ShukoModel extends GeoModel<ShukoEntity> {
+public class ShukoModel<T extends Monster & GeoEntity> extends GeoModel<T> {
     @Override
-    public ResourceLocation getModelResource(ShukoEntity animatable) {
+    public ResourceLocation getModelResource(T animatable) {
         return ShukoModelConfig.get().model();
     }
 
     @Override
-    public ResourceLocation getTextureResource(ShukoEntity animatable) {
+    public ResourceLocation getTextureResource(T animatable) {
         return ShukoModelConfig.get().texture();
     }
 
     @Override
-    public ResourceLocation getAnimationResource(ShukoEntity animatable) {
+    public ResourceLocation getAnimationResource(T animatable) {
         return ShukoModelConfig.get().animation();
     }
 
     @Override
-    public void applyMolangQueries(ShukoEntity animatable, double animTime) {
+    public void applyMolangQueries(T animatable, double animTime) {
         super.applyMolangQueries(animatable, animTime);
         MolangParser parser = MolangParser.INSTANCE;
 
@@ -84,7 +85,7 @@ public class ShukoModel extends GeoModel<ShukoEntity> {
     }
 
     @Override
-    public void setCustomAnimations(ShukoEntity animatable, long instanceId, AnimationState<ShukoEntity> animationState) {
+    public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
         CoreGeoBone head = this.getAnimationProcessor().getBone(ShukoModelConfig.get().headBone());
         if (head != null && !animatable.isDeadOrDying()) {

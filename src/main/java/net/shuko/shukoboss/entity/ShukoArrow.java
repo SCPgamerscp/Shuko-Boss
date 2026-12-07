@@ -104,7 +104,7 @@ public class ShukoArrow extends AbstractArrow {
     protected void onHitEntity(EntityHitResult result) {
         Entity hit = result.getEntity();
         Entity owner = this.getOwner();
-        if (hit == owner || hit instanceof ShukoEntity) {
+        if (hit == owner || ShukoEntity.isShukoAlly(hit)) {
             return;
         }
         DamageSource source = this.damageSources().arrow(this, owner == null ? this : owner);
@@ -112,6 +112,8 @@ public class ShukoArrow extends AbstractArrow {
         if (hit instanceof LivingEntity living && (hurt || (!living.isInvulnerableTo(source) && !living.isDamageSourceBlocked(source)))) {
             if (owner instanceof ShukoEntity shuko) {
                 shuko.applyShukoDebuffs(living);
+            } else if (owner instanceof ShukoCloneEntity clone) {
+                clone.applyCloneDebuffs(living);
             } else {
                 living.addEffect(new MobEffectInstance(MobEffects.POISON, ShukoEntity.POISON_TICKS, ShukoEntity.POISON_AMPLIFIER));
                 living.addEffect(new MobEffectInstance(ModEffects.SHUKO_CURSE.get(), ShukoEntity.CURSE_TICKS, 0));
@@ -124,7 +126,7 @@ public class ShukoArrow extends AbstractArrow {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return super.canHitEntity(entity) && !(entity instanceof ShukoEntity) && !(entity instanceof ShukoArrow);
+        return super.canHitEntity(entity) && !ShukoEntity.isShukoAlly(entity) && !(entity instanceof ShukoArrow);
     }
 
     @Override

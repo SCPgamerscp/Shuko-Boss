@@ -7,6 +7,7 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.shuko.shukoboss.entity.ShukoCloneEntity;
 import net.shuko.shukoboss.entity.ShukoEntity;
 import net.shuko.shukoboss.event.CommonEvents;
 import net.shuko.shukoboss.registry.ModCreativeTabs;
@@ -40,6 +41,7 @@ public class ShukoBoss {
 
     private void onEntityAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.SHUKO.get(), ShukoEntity.createAttributes().build());
+        event.put(ModEntities.SHUKO_CLONE.get(), ShukoCloneEntity.createAttributes().build());
     }
 
     public static ResourceLocation id(String path) {

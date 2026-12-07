@@ -68,7 +68,7 @@ public class FoxfireProjectile extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return super.canHitEntity(entity) && !(entity instanceof ShukoEntity) && !(entity instanceof FoxfireProjectile)
+        return super.canHitEntity(entity) && !ShukoEntity.isShukoAlly(entity) && !(entity instanceof FoxfireProjectile)
                 && !(entity instanceof ShukoArrow);
     }
 

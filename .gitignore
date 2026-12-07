@@ -1,0 +1,14 @@
+/.gradle/
+/build/
+/run/
+/run-data/
+/logs/
+/mcmodsrepo/
+/.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+accesstransform.log
