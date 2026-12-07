@@ -1,5 +1,7 @@
 # Shuko-Boss（酒狐ボス / `shuko_boss`）
 
+**日本語** | [English](README_EN.md)
+
 狐の少女のボスを追加するModです — Minecraft 1.20.1 (Forge 47.3.0 / GeckoLib 4) 向けのエンドコンテンツ級ボス Mod。
 
 ## 基本情報
