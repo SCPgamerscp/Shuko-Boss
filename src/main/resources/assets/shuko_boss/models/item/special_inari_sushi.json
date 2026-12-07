@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "shuko_boss:item/special_inari_sushi"
+  }
+}

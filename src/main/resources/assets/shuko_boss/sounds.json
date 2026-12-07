@@ -1,0 +1,110 @@
+{
+  "music.shuko_battle": {
+    "category": "music",
+    "subtitle": "subtitles.shuko_boss.music.shuko_battle",
+    "sounds": [
+      {
+        "name": "shuko_boss:music/shuko_battle",
+        "stream": true
+      }
+    ]
+  },
+  "entity.shuko.ambient": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.ambient",
+    "sounds": [
+      "shuko_boss:shuko/ambient"
+    ]
+  },
+  "entity.shuko.hurt": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.hurt",
+    "sounds": [
+      "shuko_boss:shuko/hurt"
+    ]
+  },
+  "entity.shuko.death": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.death",
+    "sounds": [
+      "shuko_boss:shuko/death"
+    ]
+  },
+  "entity.shuko.summon": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.summon",
+    "sounds": [
+      "shuko_boss:shuko/summon"
+    ]
+  },
+  "entity.shuko.phase_change": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.phase_change",
+    "sounds": [
+      "shuko_boss:shuko/phase_change"
+    ]
+  },
+  "entity.shuko.melee": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.melee",
+    "sounds": [
+      "shuko_boss:shuko/melee_swing"
+    ]
+  },
+  "entity.shuko.bow_draw": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.bow_draw",
+    "sounds": [
+      "shuko_boss:shuko/bow_draw"
+    ]
+  },
+  "entity.shuko.bow_shoot": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.bow_shoot",
+    "sounds": [
+      "shuko_boss:shuko/bow_shoot"
+    ]
+  },
+  "entity.shuko.foxfire_rain": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.foxfire_rain",
+    "sounds": [
+      "shuko_boss:shuko/foxfire_rain"
+    ]
+  },
+  "entity.foxfire.impact": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.foxfire.impact",
+    "sounds": [
+      "shuko_boss:shuko/foxfire_impact"
+    ]
+  },
+  "entity.shuko.global_charge": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.global_charge",
+    "sounds": [
+      "shuko_boss:shuko/global_charge"
+    ]
+  },
+  "entity.shuko.global_release": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.global_release",
+    "sounds": [
+      "shuko_boss:shuko/global_release"
+    ]
+  },
+  "entity.shuko.teleport": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.teleport",
+    "sounds": [
+      "shuko_boss:shuko/teleport"
+    ]
+  },
+  "entity.shuko.backstep": {
+    "category": "hostile",
+    "subtitle": "subtitles.shuko_boss.entity.shuko.backstep",
+    "sounds": [
+      "shuko_boss:shuko/backstep"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "shuko_boss:item/fox_sacred_sake"
+  }
+}

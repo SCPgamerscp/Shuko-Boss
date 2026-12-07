@@ -1,0 +1,26 @@
+{
+  "model": "shuko_boss:geo/entity/shuko.geo.json",
+  "texture": "shuko_boss:textures/entity/shuko.png",
+  "animation": "shuko_boss:animations/entity/shuko.animation.json",
+  "scale": 0.7,
+  "bones": {
+    "head": "MHead",
+    "right_hand": "RightHandLocator",
+    "left_hand": "LeftHandLocator"
+  },
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "run": "run",
+    "death": "death",
+    "parallel": "shuko.parallel",
+    "melee": "shuko.melee",
+    "bow": "shuko.bow",
+    "cast": "shuko.cast",
+    "charge": "shuko.charge",
+    "release": "shuko.release",
+    "backstep": "shuko.backstep",
+    "teleport": "shuko.teleport",
+    "phase": "shuko.phase"
+  }
+}

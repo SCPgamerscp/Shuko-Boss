@@ -1,0 +1,49 @@
+{
+  "mod.shuko_boss.name": "Shuko Boss",
+  "itemGroup.shuko_boss": "Shuko Boss",
+
+  "entity.shuko_boss.shuko": "Shuko, Guardian of the Shrine and Foxes",
+  "entity.shuko_boss.shuko_arrow": "Shuko's Spirit Arrow",
+  "entity.shuko_boss.foxfire": "Foxfire",
+
+  "item.shuko_boss.fox_sacred_sake": "Fox's Sacred Sake",
+  "item.shuko_boss.fox_sacred_sake.desc": "Right-click to summon Shuko, Guardian of the Shrine and Foxes",
+  "item.shuko_boss.fox_sacred_sake.warn": "Warning: End-game boss - prepare full enchanted gear and potions",
+  "item.shuko_boss.special_inari_sushi": "Special Inari Sushi",
+  "item.shuko_boss.special_inari_sushi.desc": "Grants Inari's Blessing for 10 minutes",
+  "item.shuko_boss.special_inari_sushi.desc2": "Every attack inflicts and escalates Poison, Severe Burn, Shuko's Curse, and Fire",
+  "item.shuko_boss.shuko_spawn_egg": "Shuko Spawn Egg",
+
+  "effect.shuko_boss.shuko_curse": "Shuko's Curse",
+  "effect.shuko_boss.severe_burn": "Severe Burn",
+  "effect.shuko_boss.inari_blessing": "Inari's Blessing",
+
+  "message.shuko_boss.summoned": "Shuko, Guardian of the Shrine and Foxes has descended!",
+  "message.shuko_boss.phase2": "Shuko's spiritual power surges - Foxfire Rain unleashed!",
+  "message.shuko_boss.phase3": "Shuko enters her final phase! Curse and regeneration reach their peak!",
+  "message.shuko_boss.global_charge": "Spiritual energy is converging toward Shuko...!",
+  "message.shuko_boss.defeated": "Shuko, Guardian of the Shrine and Foxes has been defeated!",
+  "message.shuko_boss.peaceful": "Cannot summon Shuko on Peaceful difficulty",
+  "message.shuko_boss.already_present": "Shuko is already present nearby",
+
+  "death.attack.shuko_spirit": "%1$s was consumed by Shuko's spiritual burst",
+  "death.attack.shuko_spirit.player": "%1$s was consumed by %2$s's spiritual burst",
+  "death.attack.foxfire": "%1$s was incinerated by foxfire",
+  "death.attack.foxfire.player": "%1$s was incinerated by %2$s's foxfire",
+
+  "subtitles.shuko_boss.music.shuko_battle": "Shuko battle music plays",
+  "subtitles.shuko_boss.entity.shuko.ambient": "Shuko barks",
+  "subtitles.shuko_boss.entity.shuko.hurt": "Shuko hurts",
+  "subtitles.shuko_boss.entity.shuko.death": "Shuko dies",
+  "subtitles.shuko_boss.entity.shuko.summon": "Shuko descends",
+  "subtitles.shuko_boss.entity.shuko.phase_change": "Shuko's spiritual power surges",
+  "subtitles.shuko_boss.entity.shuko.melee": "Shuko slashes",
+  "subtitles.shuko_boss.entity.shuko.bow_draw": "Shuko draws bow",
+  "subtitles.shuko_boss.entity.shuko.bow_shoot": "Shuko fires barrage",
+  "subtitles.shuko_boss.entity.shuko.foxfire_rain": "Foxfire rains down",
+  "subtitles.shuko_boss.entity.foxfire.impact": "Foxfire bursts",
+  "subtitles.shuko_boss.entity.shuko.global_charge": "Shuko gathers spiritual energy",
+  "subtitles.shuko_boss.entity.shuko.global_release": "Shuko unleashes spiritual burst",
+  "subtitles.shuko_boss.entity.shuko.teleport": "Shuko teleports",
+  "subtitles.shuko_boss.entity.shuko.backstep": "Shuko backsteps"
+}
