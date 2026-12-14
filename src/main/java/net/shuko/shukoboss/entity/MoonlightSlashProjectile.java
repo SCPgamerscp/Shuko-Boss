@@ -77,7 +77,7 @@ public class MoonlightSlashProjectile extends Projectile {
     }
 
     public void setCurseAmplifier(int amp) {
-        this.entityData.set(DATA_CURSE_AMP, Mth.clamp(amp, 0, 4));
+        this.entityData.set(DATA_CURSE_AMP, Math.max(0, amp));
     }
 
     public float getTilt() {
