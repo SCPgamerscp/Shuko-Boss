@@ -17,12 +17,12 @@ import net.shuko.shukoboss.registry.ModEffects;
 public class InariBlessingEffect extends MobEffect {
     public static final int COLOR = 0xFFC83C;
 
-    // Poison: starts at Lv5 (amp 4), +1 level / +5s per hit, up to Lv10 / 2 min
-    private static final int POISON_BASE_TICKS = 600, POISON_BASE_AMP = 4, POISON_ADD_TICKS = 100, POISON_MAX_AMP = 9, POISON_MAX_TICKS = 2400;
+    // Poison: starts at Lv5 (amp 4), +1 level / +5s per hit, duration up to 2 min
+    private static final int POISON_BASE_TICKS = 600, POISON_BASE_AMP = 4, POISON_ADD_TICKS = 100, POISON_MAX_TICKS = 2400;
     // Severe Burn: starts at Lv1 / 20s
-    private static final int BURN_BASE_TICKS = 400, BURN_BASE_AMP = 0, BURN_ADD_TICKS = 100, BURN_MAX_AMP = 4, BURN_MAX_TICKS = 2400;
+    private static final int BURN_BASE_TICKS = 400, BURN_BASE_AMP = 0, BURN_ADD_TICKS = 100, BURN_MAX_TICKS = 2400;
     // Shuko's Curse: starts at Lv1 / 60s
-    private static final int CURSE_BASE_TICKS = 1200, CURSE_BASE_AMP = 0, CURSE_ADD_TICKS = 200, CURSE_MAX_AMP = 4, CURSE_MAX_TICKS = 6000;
+    private static final int CURSE_BASE_TICKS = 1200, CURSE_BASE_AMP = 0, CURSE_ADD_TICKS = 200, CURSE_MAX_TICKS = 6000;
     // Burning: starts at 5s, +3s per hit, up to 60s
     private static final int FIRE_BASE_TICKS = 100, FIRE_ADD_TICKS = 60, FIRE_MAX_TICKS = 1200;
     // Stun: 2s binding stun on mobs/targets (respects 5s immunity cooldown, never stuns Shuko)
@@ -41,9 +41,9 @@ public class InariBlessingEffect extends MobEffect {
      * Applies (or escalates) Shuko's debuffs (including Stun) on the victim of a blessed attacker.
      */
     public static void stackOn(LivingEntity victim, LivingEntity attacker) {
-        stack(victim, attacker, MobEffects.POISON, POISON_BASE_TICKS, POISON_BASE_AMP, POISON_ADD_TICKS, POISON_MAX_AMP, POISON_MAX_TICKS);
-        stack(victim, attacker, ModEffects.SEVERE_BURN.get(), BURN_BASE_TICKS, BURN_BASE_AMP, BURN_ADD_TICKS, BURN_MAX_AMP, BURN_MAX_TICKS);
-        stack(victim, attacker, ModEffects.SHUKO_CURSE.get(), CURSE_BASE_TICKS, CURSE_BASE_AMP, CURSE_ADD_TICKS, CURSE_MAX_AMP, CURSE_MAX_TICKS);
+        stack(victim, attacker, MobEffects.POISON, POISON_BASE_TICKS, POISON_BASE_AMP, POISON_ADD_TICKS, POISON_MAX_TICKS);
+        stack(victim, attacker, ModEffects.SEVERE_BURN.get(), BURN_BASE_TICKS, BURN_BASE_AMP, BURN_ADD_TICKS, BURN_MAX_TICKS);
+        stack(victim, attacker, ModEffects.SHUKO_CURSE.get(), CURSE_BASE_TICKS, CURSE_BASE_AMP, CURSE_ADD_TICKS, CURSE_MAX_TICKS);
         StunEffect.applyToTarget(victim, STUN_TICKS, attacker);
 
         int fire = victim.getRemainingFireTicks();
@@ -51,8 +51,14 @@ public class InariBlessingEffect extends MobEffect {
         victim.setRemainingFireTicks(Math.max(fire, newFire));
     }
 
+    static int nextAmplifier(int currentAmplifier, int baseAmplifier) {
+        // 1.20.1 stores amplifiers in a signed byte. Do not downgrade command-applied effects.
+        long next = (long) Math.max(currentAmplifier, baseAmplifier - 1) + 1;
+        return (int) Math.max(currentAmplifier, Math.min(Byte.MAX_VALUE, next));
+    }
+
     private static void stack(LivingEntity victim, LivingEntity attacker, MobEffect effect, int baseTicks, int baseAmp,
-                              int addTicks, int maxAmp, int maxTicks) {
+                              int addTicks, int maxTicks) {
         MobEffectInstance current = victim.getEffect(effect);
         int amp;
         int ticks;
@@ -60,7 +66,7 @@ public class InariBlessingEffect extends MobEffect {
             amp = baseAmp;
             ticks = baseTicks;
         } else {
-            amp = Math.min(Math.max(current.getAmplifier(), baseAmp - 1) + 1, maxAmp);
+            amp = nextAmplifier(current.getAmplifier(), baseAmp);
             ticks = Math.min(Math.max(current.getDuration(), baseTicks) + addTicks, maxTicks);
         }
         // Remove first so a longer or stronger instance always replaces the old one cleanly.
