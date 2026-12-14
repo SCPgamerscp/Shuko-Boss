@@ -95,7 +95,7 @@ public class ToriiLaserEntity extends Entity {
             this.cachedTarget = target;
             this.aimDirectlyAt(target);
         }
-        this.curseAmplifier = Mth.clamp(curseAmplifier, 0, 4);
+        this.curseAmplifier = Math.max(0, curseAmplifier);
     }
 
     @Override
